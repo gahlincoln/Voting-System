@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<<div class="container d-flex justify-content-center align-items-center text-center" style="height: 100vh;">
+    <div>
+        <h4 class="text-primary mb-2">Vote for Your Favorite Tool in {{ category.title }}</h4>
+        <h5 class="text-dark mb-4">Pick your favorite tool in the {{ category.title }} category:</h5>
+        <div  class="d-flex align-items-center flex-column">
+            <form method="POST" action="">
+                {% csrf_token %}
+                {% for category_item in categories %}
+                <div class="form-check mb-3 d-flex align-items-center">
+                    <!-- Radio button for each category item -->
+                    <input class="form-check-input" type="radio" name="category_item_id" id="categoryItem{{ category_item.id }}" value="{{ category_item.id }}" style="cursor: pointer;">
+                    <label class="form-check-label mx-3" for="categoryItem{{ category_item.id }}" style="cursor: pointer;">
+                        {{ category_item.title }}       
+                    </label>
+                </div>
+                {% endfor %}
+                <button type="submit" class="btn btn-primary mt-3">Submit Vote</button>
+            </form>
+        </div>
+    </div>
+</div>
+
+
+{% endblock %}
+
